@@ -1,0 +1,101 @@
+create database userDb;
+use userDb;
+
+create table userTable(
+userId int primary key auto_increment,
+userName varchar(50) not null,
+userEmail varchar(10) unique not null,
+password varchar(255) not null,
+age tinyint check(age>=18),
+status varchar(50) default "active",
+createdAt datetime default current_timestamp
+);
+
+
+alter table userTable add userAddess varchar(50);
+alter table userTable add userStatus bool default true ;
+select * from userTable;
+
+alter table userTable modify userEmail varchar(100) not null;
+select * from userTable;
+alter table userTable change column userAddess Addess varchar(100);
+alter table userTable change column userStatus status2  bool default true;
+select * from userTable;
+
+alter table userTable drop column Addess;
+alter table userTable drop column status2;
+
+select * from userTable;
+
+alter table userTable rename userList;
+select * from userList;
+alter table userList rename UserTable;
+select * from userTable;
+
+INSERT INTO userTable (userName, userEmail, password, age, status)
+VALUES
+('Kunal', 'kunal@gmail.com', 'pass123', 28, 'active'),
+('Arti', 'arti@gmail.com', 'pass234', 25, 'active'),
+('Sakshi', 'sakshi@gmail.com', 'pass345', 24, 'inactive'),
+('Kapil', 'kapil@gmail.com', 'pass456', 30, 'active'),
+('Anu', 'anu@gmail.com', 'pass567', 22, 'active'),
+('Rahul', 'rahul@gmail.com', 'pass678', 27, 'inactive'),
+('Priya', 'priya@gmail.com', 'pass789', 26, 'active'),
+('Amit', 'amit@gmail.com', 'pass890', 32, 'active'),
+('Neha', 'neha@gmail.com', 'pass901', 23, 'inactive'),
+('Rohit', 'rohit@gmail.com', 'pass012', 29, 'active');
+
+
+select *from userTable;
+
+delete from userTable where userId = 3;
+select *from userTable;
+truncate table userTable;
+
+select *from userTable;
+
+delete from userTable where userId = 4;
+select *from userTable;
+update userTable set password = "Kunal@123" where userId = 1;
+select *from userTable;
+update userTable set password = "pass123" where userId = 1;
+select *from userTable;
+
+create database schoolDb;
+use schoolDb;
+create table students(
+student_id int primary key auto_increment,
+name varchar(50) not null,
+email varchar(100) unique not null,
+age int check (age >=18),
+course varchar(50) default "BCA"
+);
+
+INSERT INTO students (name, email, age)
+VALUES
+('Kunal', 'kunal@gmail.com', 28),
+('Arti', 'arti@gmail.com', 25),
+('Sakshi', 'sakshi@gmail.com', 24),
+('Kapil', 'kapil@gmail.com', 30),
+('Anu', 'anu@gmail.com', 22);
+
+INSERT INTO students (name, email, age, course)
+VALUES
+('Rahul', 'rahul@gmail.com', 27, 'MCA'),
+('Priya', 'priya@gmail.com', 26, 'BTech'),
+('Amit', 'amit@gmail.com', 32, 'MCA'),
+('Neha', 'neha@gmail.com', 23, 'BBA'),
+('Rohit', 'rohit@gmail.com', 29, 'MBA');
+
+select*from students;
+
+update students set age = 27 where student_id = 1;
+update students set age = 25 where student_id =2;
+select*from students;
+update students set course = "BBA" where student_id = 3;
+select*from students;
+delete from students where student_id = 4;
+select*from students;
+delete from students where student_id = 5;
+select*from students;
+select count(student_id) from students;
