@@ -1,0 +1,123 @@
+create database company;
+
+use company;
+
+create table department(
+dept_id int primary key auto_increment,
+dept_name varchar(50),
+location varchar(50),
+budget int not null
+);
+alter table department add sallary int default 300000;
+INSERT INTO department (dept_name, location, budget)
+VALUES
+('IT', 'Delhi', 500000),
+('HR', 'Mumbai', 300000),
+('Finance', 'Bangalore', 450000),
+('Marketing', 'Chandigarh', 250000),
+('Sales', 'Pune', 350000),
+('Engineering', 'Hyderabad', 600000),
+('Support', 'Delhi', 200000),
+('Operations', 'Jaipur', 400000),
+('Research', 'Chennai', 550000),
+('Admin', 'Palampur', 150000);
+
+update department set sallary = 400000 where dept_id in(1,3,7,9);
+update department set sallary = 200000 where dept_id in(2,4);
+select * from department;
+
+
+create table employee(
+emp_id int primary key not null auto_increment,
+emp_name varchar(50) not null,
+sallary int not null check(sallary > 100000) default 100000,
+dept_id int,
+foreign key(dept_id) references department(dept_id)
+);
+
+INSERT INTO employee (emp_name, sallary, dept_id)
+VALUES
+('Kunal', 300000, 1),
+('Arti', 250000, 2),
+('Sakshi', 220000, 3),
+('Kapil', 180000, 4),
+('Anu', 150000, 5),
+('Rahul', 400000, 6),
+('Priya', 200000, 7),
+('Aman', 350000, 8),
+('Neha', 280000, 9),
+('Rohit', 170000, 10);
+
+select * from employee;
+-- inner join 
+select e.emp_id,e.emp_name, e.sallary, e.dept_id, d.dept_name from employee e inner join department d on e.dept_id = d.dept_id;
+-- left join 
+select e.emp_id, e.emp_name, e.sallary, e.dept_id, d.dept_name from employee e left join department d on e.dept_id = d.dept_id;
+-- right join 
+select e.emp_id, e.emp_name, e.sallary, e.dept_id, d.dept_name from employee e right join department d on e.dept_id = d.dept_id;
+-- outer join
+SELECT
+    e.emp_id,
+    e.emp_name,
+    e.sallary AS emp_salary,
+    d.dept_id,
+    d.dept_name,
+    d.location,
+    d.budget
+FROM employee e
+LEFT JOIN department d
+ON e.dept_id = d.dept_id
+
+UNION
+
+SELECT
+    e.emp_id,
+    e.emp_name,
+    e.sallary AS emp_salary,
+    d.dept_id,
+    d.dept_name,
+    d.location,
+    d.budget
+FROM employee e
+RIGHT JOIN department d
+ON e.dept_id = d.dept_id;
+-- Display all employees whose salary is greater than 200000 and sort them by salary in descending order.
+
+select * from employee where sallary > 200000 order by sallary desc;
+-- ALTER TABLE to add a column called email with datatype VARCHAR(100) to the employee table.
+
+alter table employee add email varchar(100);
+select * from employee;
+
+-- Find the average employee salary for each department using GROUP BY.
+SELECT d.dept_id, d.dept_name, AVG(e.sallary) AS avg_salary
+FROM employee e
+JOIN department d ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name;
+-- Display departments whose average employee salary is greater than 250000.
+SELECT d.dept_id, d.dept_name, AVG(e.sallary) AS avg_salary
+FROM employee e
+JOIN department d ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name having avg_salary > 250000; 
+-- Display the following columns:
+-- 1. Employee name
+-- 2. Employee salary
+-- 3. Department name
+-- Use INNER JOIN between your employee and department tables.
+
+select  e.emp_id,e.emp_name,e.sallary AS emp_salary,d.dept_id,d.dept_name from employee as e inner join department as d on e.dept_id = d.dept_id;
+
+-- Display all departments and their employees, including departments that have no employees.
+select  e.emp_name,d.dept_id,d.dept_name from employee as e left join department as d on e.dept_id = d.dept_id;
+
+-- Display all employees, including employees who do not have a matching department.
+
+select  e.emp_name,d.dept_id,d.dept_name from employee as e right join department as d on e.dept_id = d.dept_id;
+
+select count(dept_id), dept_name from department group by dept_name ;
+
+alter table employee change column sallary salary int not null check(salary > 100000) default 100000;
+alter table employee add joining_date date;
+select * from employee 
+
+
