@@ -1,0 +1,101 @@
+create database company_db;
+use company_db;
+
+create table depatment(
+dept_id int primary key auto_increment,
+name varchar(50) not null,
+location varchar(100) not null,
+email varchar(100) unique not null,
+buget int check(buget >=180000) default 180000
+);
+
+INSERT INTO depatment(name, location, email, buget) VALUES
+('HR', 'Delhi', 'hr@company.com', 250000),
+('IT', 'Mumbai', 'it@company.com', 350000),
+('Finance', 'Bangalore', 'finance@company.com', 300000),
+('Marketing', 'Pune', 'marketing@company.com', 220000),
+('Sales', 'Chandigarh', 'sales@company.com', 280000),
+('Operations', 'Hyderabad', 'operations@company.com', 400000),
+('Support', 'Chennai', 'support@company.com', 200000),
+('Development', 'Noida', 'development@company.com', 500000),
+('Testing', 'Gurgaon', 'testing@company.com', 240000),
+('Design', 'Jaipur', 'design@company.com', 190000);
+INSERT INTO depatment(name, location, email) VALUES
+('Legal', 'Delhi', 'legal@company.com'),
+('Research', 'Mumbai', 'research@company.com'),
+('Training', 'Pune', 'training@company.com'),
+('Security', 'Bangalore', 'security@company.com'),
+('Logistics', 'Chennai', 'logistics@company.com'),
+('Admin', 'Noida', 'admin@company.com'),
+('Quality', 'Hyderabad', 'quality@company.com'),
+('Procurement', 'Jaipur', 'procurement@company.com'),
+('Public Relations', 'Gurgaon', 'pr@company.com'),
+('Customer Care', 'Chandigarh', 'customercare@company.com');
+
+select * from depatment;
+select count(dept_id) from depatment;
+select max(buget) from depatment;
+SELECT name, buget FROM depatment WHERE buget = (SELECT MAX(buget) FROM depatment);
+select * from depatment where location != "Chandigarh";
+select *  from depatment where buget between 200000 and 400000;
+select * from depatment where dept_id in(1,3,5,7,9);
+select * from depatment where location not in("Pune", "Mumbai","Delhi");
+select * from depatment where name like "Q%";
+select * from depatment where location not like "M";
+select * from depatment where location not like "%i";
+select * from depatment where location = "Bangalore" and buget >= 180000;
+select * from depatment where location = "Bangalore" or buget < 180000;
+select * from depatment where not location = "Bangalore" limit 1;
+select * from depatment order by buget asc;
+select * from depatment order by buget desc;
+select * from depatment order by buget desc limit 1 offset 1;
+select * from depatment order by buget asc limit 1 offset 1 ;
+-- practice
+select * from depatment where name like "N%";
+select * from depatment where location = "New york" and buget > 200000;
+select * from depatment where location in ("Chennai", "Bangalore", "Noida");
+select * from depatment order by buget desc limit 3;
+-- Find the department with the highest budget.
+select * from depatment order by buget desc limit 1;
+-- Find the second-highest distinct budget and its department name.
+select * from depatment order by buget desc limit 1 offset 1;
+
+-- Find all departments whose budget is greater than the average budget.
+select avg(buget) from depatment;
+select * from depatment where buget > 236500;
+
+-- Count how many departments are located in each city 
+select location ,count(location) from depatment group by location;
+select location ,count(location) from depatment group by location having location < 2;
+
+select max(buget) from depatment;
+select min(buget) from depatment;
+select * from depatment where buget between 180000 and 500000;
+
+-- Find the third-highest distinct budget.
+select * from depatment order by buget desc limit 1 offset 3;
+select name,email from depatment where email like "%@company.com";
+-- Increase the budget of all departments located in Delhi by 10%.
+SET SQL_SAFE_UPDATES = 0;
+select buget from depatment where location ="Delhi";
+update depatment set buget = buget*1.10 where location = "Delhi";
+select buget from depatment where location ="Delhi";
+
+-- Find departments whose budget is greater than 250000 and whose location is either Mumbai or Bangalore
+
+select * from depatment where buget > 250000 and location in ("Mumbai", "Bangalore");
+
+-- Find the department with the lowest distinct budget.
+
+select * from depatment order by buget asc limit 1;
+select buget, count(buget) from depatment group by buget;
+-- Find the total budget of all departments.
+select sum(buget) from depatment;
+-- Find the average budget for each location.
+select location, avg(buget) from depatment group by location;
+-- Display the top three departments by budget.
+select * from depatment order by buget desc limit 3;
+
+
+
+

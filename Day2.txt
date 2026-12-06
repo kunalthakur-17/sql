@@ -1,0 +1,175 @@
+create database xyz_company;
+use xyz_company;
+
+create table employee(
+id int primary key,
+name varchar(50),
+salary int
+);
+
+insert into employee
+(id,name,salary) values
+(1,"Kunal",280000),
+(2,"Arti",240000),
+(3,"Sakshi",200000),
+(4,"Kapil",160000),
+(5,"Anu",120000);
+select*from employee;
+select id from employee;
+select salary from employee;
+select name from employee;
+select*from employee where salary>=160000;
+select salary from employee where salary>=160000;
+select*from employee where salary>120000 and salary<240000;
+SELECT * FROM employee WHERE name LIKE 'K%';
+SELECT * FROM employee ORDER BY salary DESC;
+select *from employee order by salary asc;
+SELECT MAX(salary) FROM employee;
+select min(salary) from employee;
+
+select * from employee where salary > 150000 and salary<250000;
+
+create table temp1(
+id int unique,
+name varchar(50)
+);
+
+insert into temp1 value(1,"Kunal");
+insert into temp1 value(2,"Anurag"); 
+
+create table emp(
+id int primary key,
+name varchar(50),
+salary int default 25000
+);
+
+insert into emp
+(id,name,salary) values
+(1,"Kunal",200000),
+(2,"Amit",20000);
+
+
+INSERT INTO emp (id, name)
+VALUES (3, 'Anu');
+
+
+select * from emp;
+
+create database collage;
+use collage;
+
+create table student(
+rollNo int primary key,
+name varchar(50),
+mark int not null,
+grade varchar(1),
+city varchar(20)
+);
+
+CREATE TABLE student (
+    rollNo INT PRIMARY KEY,
+    name VARCHAR(50),
+    mark INT NOT NULL,
+    grade VARCHAR(1),
+    city VARCHAR(20)
+);
+
+INSERT INTO student (rollNo, name, mark, grade, city)
+VALUES
+(101, 'Kunal', 95, 'A', 'Palampur'),
+(102, 'Arti', 95, 'A', 'Kangra'),
+(103, 'Sakshi', 92, 'A', 'Shimla'),
+(104, 'Kapil', 76, 'B', 'Mandi'),
+(105, 'Anu', 65, 'C', 'Hamirpur'),
+(106, 'Amit', 55, 'D', 'Chamba'),
+(107, 'Rahul', 82, 'B', 'Solan'),
+(108, 'Priya', 98, 'A', 'Una'),
+(109, 'Neha', 72, 'C', 'Kullu'),
+(110, 'Rohit', 89, 'B', 'Bilaspur');
+
+
+select * from student where mark>85;
+select * from student where city="Palampur";
+select * from student where grade ="A";
+select * from student where mark+10 > 100;
+select * from student where city  in ("Palampur", "Kangra");
+select * from student where city not in("Palampur", "Kangra");
+select * from student where mark between 90 and 96;
+
+select min(mark) from student ;
+select max(mark) from student;
+select sum(mark) from student;
+select avg(mark) from student;
+select count(name)  from student;
+select city from student group by city;
+select mark from student group by mark;
+
+select city, avg(mark) from student group by city order by avg(mark) desc;
+
+select city, count(rollNo) from student group by city having max(mark)>90;
+SET SQL_SAFE_UPDATES = 0;
+update student 
+set grade = "O" 
+where grade = "A";
+
+select *from student;
+
+delete from student where mark <92;
+
+select * from student;
+
+
+
+CREATE DATABASE EmpPayment;
+USE EmpPayment;
+
+CREATE TABLE payment (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    mode VARCHAR(50),
+    city VARCHAR(50)
+);
+
+INSERT INTO payment (id, name, mode, city) VALUES
+(101, 'Olivia Barrett', 'Netbanking', 'Portland'),
+(102, 'Ethan Sinclair', 'Credit Card', 'Miami'),
+(103, 'Maya Hernandez', 'Credit Card', 'Seattle'),
+(104, 'Liam Donovan', 'Netbanking', 'Denver'),
+(105, 'Sophia Nguyen', 'Credit Card', 'New Orleans'),
+(106, 'Caleb Foster', 'Debit Card', 'Minneapolis'),
+(107, 'Ava Patel', 'Debit Card', 'Phoenix'),
+(108, 'Lucas Carter', 'Netbanking', 'Boston'),
+(109, 'Isabella Martinez', 'Netbanking', 'Nashville'),
+(110, 'Jackson Brooks', 'Credit Card', 'Boston');
+
+
+SELECT mode, COUNT(id)
+FROM payment
+GROUP BY mode
+HAVING mode = "Credit Card";
+
+select city, count(id) from payment group by city;
+
+
+SELECT city, COUNT(id)
+FROM payment
+GROUP BY city
+HAVING COUNT(id) > 1;
+
+SELECT mode, COUNT(id)
+FROM payment
+GROUP BY mode;
+
+select name from payment limit 3
+
+
+
+
+
+
+
+
+
+
+
+
