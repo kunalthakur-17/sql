@@ -1,0 +1,65 @@
+create database company;
+use company;
+
+CREATE TABLE employee (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    emp_name VARCHAR(50),
+    salary INT,
+    department VARCHAR(50),
+    city VARCHAR(50)
+);
+
+INSERT INTO employee (emp_name, salary, department, city)
+VALUES
+('Rahul', 50000, 'IT', 'Delhi'),
+('Amit', 65000, 'HR', 'Mumbai'),
+('Priya', 75000, 'IT', 'Delhi'),
+('Neha', 45000, 'HR', 'Chandigarh'),
+('Rohit', 90000, 'Finance', 'Mumbai'),
+('Karan', 55000, 'IT', 'Palampur'),
+('Simran', 80000, 'Finance', 'Delhi'),
+('Vikas', 40000, 'HR', 'Palampur'),
+('Anjali', 95000, 'IT', 'Mumbai'),
+('Mohit', 60000, 'Finance', 'Chandigarh');
+
+-- Display the first 5 employees.
+
+select * from employee limit 5;
+-- Display the 3 employees with the highest salaries.
+select * from employee order by salary desc limit 3;
+-- Display the 2 employees with the lowest salaries.
+select * from employee order by salary asc limit 2;
+-- Display the second-highest salary employee using LIMIT and OFFSET
+select max(salary) as salary from employee where salary< (SELECT MAX(salary) FROM employee);
+-- Display the top 3 highest-paid employees from IT.
+select*from employee where department= "IT" order by salary desc limit 3;
+-- Display all employees in ascending order of salary.
+select * from employee order by salary desc;
+-- Find the total number of employees.
+select count(emp_name) from employee;
+-- Find the maximum salary.
+select max(salary) from employee;
+-- Find the minimum salary.
+select min(salary) from employee;
+-- Calculate the average salary.
+select avg(salary) from employee;
+-- Calculate the total salary of all employees.
+select sum(salary) from employee;
+-- Count how many employees belong to the HR department.
+select count(emp_name) from employee where department = "HR";
+-- Find the average salary of IT employees.
+select avg(salary) from employee where department = "IT";
+-- Find the highest salary in the Finance department.
+select max(salary) from employee where department = "Finance";
+-- Find the total salary of HR employees.
+select sum(salary) from employee where department = "HR";
+-- Display the 3 employees with the highest salaries from Mumbai.
+select*from employee where city = "Mumbai" order by salary desc limit 3;
+-- Count how many employees work in each department.
+select count(emp_name), department from employee group by department;
+-- Display each department and its average salary, ordered by average salary from highest to lowest.
+select department, avg(salary) as avgSalary from employee group by department order by avgSalary desc;
+-- Find departments having more than 2 employees.
+select department from employee group by department having count(*)>2;
+-- Display the second-lowest salary in the employee table.
+select min(salary) from employee where salary>(SELECT min(salary) FROM employee) 
